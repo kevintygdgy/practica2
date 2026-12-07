@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototipo UX/UI - Evaluación Final HCI</title>
+  <style>
+    /* Variables de diseño para mantener consistencia visual */
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --radius: 8px;
+      --min-touch: 44px; /* Cumplimiento de Ley de Fitts */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Accesibilidad: foco visible claro al navegar con teclado */
+    a:focus-visible, button:focus-visible, input:focus-visible, label:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* 1. HEADER Y NAVEGACIÓN RESPONSIVA (SIN JS) */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: var(--min-touch);
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+
+    .hamburger-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: var(--min-touch);
+      height: var(--min-touch);
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background: var(--bg-page);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      min-height: var(--min-touch);
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: #eff6ff;
+      color: var(--primary);
+    }
+
+    /* 2. SECCIÓN HERO (BANNER PRINCIPAL) */
+    .hero {
+      background-color: #eff6ff;
+      border-bottom: 1px solid #dbeafe;
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: var(--min-touch);
+      padding: 0.75rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* 3. SECCIÓN DE 3 TARJETAS (SERVICIOS / BENEFICIOS) */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background-color: #dbeafe;
+      color: var(--primary);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 4. FORMULARIO ACCESIBLE (LEY DE PROXIMIDAD) */
+    .form-section {
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .form-box {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      min-height: var(--min-touch);
+      padding: 0.6rem 0.85rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .form-box .btn {
+      width: 100%;
+    }
+
+    /* 5. FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ADAPTACIÓN RESPONSIVA PARA MÓVIL (<= 768px) */
+    @media (max-width: 768px) {
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem 0;
+        border-top: 1px solid var(--border-color);
+        gap: 0.5rem;
+      }
+
+      #menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 8v8M8 12h8"></path>
+        </svg>
+        <span>MarcaPortal</span>
+      </a>
+
+      <!-- Control móvil sin JavaScript -->
+      <input type="checkbox" id="menu-toggle" aria-label="Abrir menú de navegación">
+      <label for="menu-toggle" class="hamburger-btn" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </label>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#registro">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO / PORTADA -->
+    <section class="hero">
+      <div class="container">
+        <h1>Soluciones digitales claras y centradas en el usuario</h1>
+        <p>Una estructura limpia, rápida y adaptable a cualquier dispositivo, diseñada bajo principios de usabilidad y accesibilidad.</p>
+        <a href="#registro" class="btn btn-primary">Comenzar ahora</a>
+      </div>
+    </section>
+
+    <!-- GRILLA DE 3 TARJETAS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <p class="section-subtitle">Estructura de tres columnas en escritorio que se apila automáticamente en móvil.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Diseño Responsivo</h3>
+            <p>Interfaz optimizada para pantallas de escritorio, tablets y teléfonos móviles sin pérdida de jerarquía visual.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Accesibilidad Web</h3>
+            <p>Contraste alto, etiquetas asociadas a cada campo y objetivos táctiles de al menos 44 píxeles según la Ley de Fitts.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>Carga Instantánea</h3>
+            <p>Código autocontenido en HTML5 y CSS3 sin dependencias externas ni archivos locales que puedan fallar al desplegar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE ACCIÓN -->
+    <section id="registro" class="section form-section">
+      <div class="container">
+        <div class="form-box">
+          <h2 class="section-title">Solicitar Información</h2>
+          <p class="section-subtitle">Completa los datos para registrar tu solicitud.</p>
+
+          <form action="#registro" method="get">
+            <div class="form-group">
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Camila Mendoza" required>
+            </div>
+
+            <div class="form-group">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" placeholder="nombre@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="opcion">Tipo de consulta</label>
+              <select id="opcion" name="opcion">
+                <option value="general">Información general</option>
+                <option value="soporte">Soporte técnico</option>
+                <option value="reserva">Agendar cita</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <p>© 2026 MarcaPortal — Prototipo UX/UI desarrollado en HTML5 y CSS3.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
